@@ -92,43 +92,62 @@ const DAY = [2027, 2, 20];
   $('#dday').replaceChildren(...(left > 0 ? ['준하와 진아의 결혼식이 ', make('b', { textContent: `${left}일` }), ' 남았습니다'] : [left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다']));
 }
 
-/* 계좌: 번호를 채운 사람만 보여 준다 */
-{
-  const sides = ACCOUNTS.map((s) => ({ ...s, people: s.people.filter((p) => p.number) })).filter((s) => s.people.length);
-  if (!sides.length) $('#gift').remove();
-  sides.forEach(({ side, people }) => {
-    const ul = make('ul');
-    people.forEach((p) => {
+/* 계좌: 번호를 채우면 복사 버튼이 생기고, 비어 있으면 예정이라고 보여 준다 */
+ACCOUNTS.forEach(({ side, people }) => {
+  const ul = make('ul');
+  people.forEach((p) => {
+    const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
+    if (p.number) {
       const b = make('button', { type: 'button', textContent: '복사' });
       b.dataset.copy = `${p.bank} ${p.number}`;
       b.dataset.done = '계좌번호를 복사했습니다';
       b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
-      ul.append(make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: `${p.bank} ${p.number}` })), b));
-    });
-    $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
+      li.append(b);
+    }
+    ul.append(li);
   });
-}
-
-/* 방명록: 서버를 연결하기 전까지 이 기기에만 저장한다. config.js의 GUESTBOOK이 false면 통째로 감춘다 */
-if (!GUESTBOOK) $('#book').remove();
-else {
-const KEY = 'wedding-classic-book';
-let notes = [];
-try { notes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { notes = []; }
-const drawNotes = () => $('#book-list').replaceChildren(...notes.map((n) => make('li', {}, make('p', { textContent: n.text }), make('b', { textContent: n.name }))));
-drawNotes();
-$('#book-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const name = f.get('name').trim(), text = f.get('text').trim();
-  if (!name || !text) { toast('이름과 메시지를 적어 주세요'); return; }
-  notes.unshift({ name, text });
-  try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (err) { /* 저장이 막히면 이번 화면에만 보인다 */ }
-  drawNotes();
-  e.target.reset();
-  toast('축하 글을 남겼습니다');
+  $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
 });
 
+/* 방명록: FIREBASE.projectId가 있으면 Firestore에 저장하고 모두에게 보여 준다. 없으면 이 기기에만 저장한다. GUESTBOOK이 false면 통째로 감춘다 */
+if (!GUESTBOOK) $('#book').remove();
+else {
+  const online = Boolean(FIREBASE && FIREBASE.projectId);
+  const draw = (list) => $('#book-list').replaceChildren(...list.map((n) => make('li', {}, make('p', { textContent: n.text }), make('b', { textContent: n.name }))));
+  $('#hint').textContent = online ? '남긴 글은 청첩장을 보는 모든 분께 보입니다.' : '준비 중입니다. 지금 남긴 글은 이 휴대폰에만 저장됩니다.';
+  const form = $('#book-form'), send = form.querySelector('button');
+  let save;
+  if (online) {
+    const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+    const ready = Promise.all([import(`${base}firebase-app.js`), import(`${base}firebase-firestore.js`)]).then(([app, fs]) => {
+      const db = fs.getFirestore(app.initializeApp(FIREBASE));
+      const col = fs.collection(db, 'guestbook');
+      fs.onSnapshot(fs.query(col, fs.orderBy('createdAt', 'desc'), fs.limit(50)), (snap) => draw(snap.docs.map((d) => d.data())), () => toast('방명록을 불러오지 못했습니다'));
+      return (name, text) => fs.addDoc(col, { name, text, createdAt: fs.serverTimestamp() });
+    });
+    ready.catch(() => toast('방명록을 불러오지 못했습니다'));
+    save = async (name, text) => (await ready)(name, text);
+  } else {
+    const KEY = 'wedding-classic-book';
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { notes = []; }
+    draw(notes);
+    save = async (name, text) => {
+      notes.unshift({ name, text });
+      try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (err) { /* 저장이 막히면 이번 화면에만 보인다 */ }
+      draw(notes);
+    };
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const name = f.get('name').trim(), text = f.get('text').trim();
+    if (!name || !text) { toast('이름과 메시지를 적어 주세요'); return; }
+    send.disabled = true;
+    try { await save(name, text); form.reset(); toast('축하 글을 남겼습니다'); }
+    catch (err) { toast('글을 남기지 못했습니다. 잠시 뒤 다시 해 주세요'); }
+    send.disabled = false;
+  });
 }
 
 /* 공유 */

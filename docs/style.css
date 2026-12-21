@@ -1,5 +1,4 @@
-@font-face { font-family: "Gmarket Sans"; font-weight: 700; font-display: swap; src: url("fonts/GmarketSans-Bold.woff2") format("woff2"); }
-@font-face { font-family: "Gmarket Sans"; font-weight: 500; font-display: swap; src: url("fonts/GmarketSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Gmarket Sans"; font-weight: 500 700; font-display: swap; src: url("fonts/GmarketSans-Medium.woff2") format("woff2"); }
 /* 흰 바탕에 회색 선, 레드는 하트, 예식일, 제목처럼 눈에 띌 곳에만 쓴다 */
 :root {
   --red: #cd4848;
@@ -37,7 +36,7 @@ h2 { margin-bottom: 32px; color: var(--red); font: 500 21px/1.4 var(--title); }
 .cover { padding-bottom: 8px; text-align: center; }
 .cover > p { color: var(--soft); }
 .cover .eyebrow { margin-top: 40px; }
-.cover h1 { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 16px; font: 700 28px/1.4 var(--title); }
+.cover h1 { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 16px; font: 500 28px/1.4 var(--title); }
 .cover h1 svg { width: 18px; color: var(--red); }
 
 .greet, blockquote { line-height: 2.1; }
@@ -46,7 +45,7 @@ cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; }
 .couple { margin: 56px 0 96px; border-top: 1px solid var(--line); text-align: left; }
 .couple > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .couple p { font-size: 14px; line-height: 1.6; }
-.couple b { display: block; font: 700 18px/1.6 var(--title); }
+.couple b { display: block; font: 500 18px/1.6 var(--title); }
 .couple .links { flex: none; gap: 6px; margin: 0; }
 
 .links, .maps { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
@@ -105,7 +104,7 @@ form button { min-height: 50px; border-color: var(--red); background: var(--red)
 footer { display: grid; justify-items: center; margin-top: 104px; padding-top: 56px; border-top: 1px solid var(--line); padding-bottom: calc(72px + env(safe-area-inset-bottom)); text-align: center; }
 footer .end { width: 22px; margin-bottom: 20px; color: var(--red); }
 footer p { font-size: 17px; line-height: 2; }
-footer .sign { margin-top: 8px; font: 700 18px/2 var(--title); }
+footer .sign { margin-top: 8px; font: 500 18px/2 var(--title); }
 #share { margin-top: 32px; padding-inline: 24px; }
 
 dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1c1c1c; color: #fff; }

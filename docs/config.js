@@ -14,7 +14,10 @@ const PHOTOS = {
 // 방명록: 서버를 연결하기 전까지는 false로 두어 화면에서 감춘다.
 const GUESTBOOK = false;
 
-// 번호를 채운 사람만 화면에 나온다. 아무도 안 채우면 "마음 전하실 곳"이 통째로 감춰진다.
+// Firebase 웹 앱 설정(콘솔의 프로젝트 설정 > 내 앱). projectId를 채우면 방명록이 서버에 저장된다.
+const FIREBASE = { apiKey: '', authDomain: '', projectId: '', appId: '' };
+
+// 번호를 비워 두면 "계좌번호 입력 예정"으로 보인다. 채우면 복사 버튼이 생긴다.
 const ACCOUNTS = [
   { side: '신랑측', people: [
     { name: '이준하', bank: '', number: '' },
