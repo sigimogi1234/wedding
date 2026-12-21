@@ -28,12 +28,12 @@ function fill(box, file, name, alt) {
   if (file) box.append(make('img', { src: `photos/${file}`, alt }));
   else {
     box.classList.add('empty');
-    box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : box.classList.contains('r45') ? '세로 4:5' : '세로 3:4' })));
+    box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : box.classList.contains('r45') ? '세로 4:5' : box.classList.contains('hero') ? '세로 9:16' : '세로 3:4' })));
   }
 }
 document.querySelectorAll('[data-photo]').forEach((box) => {
   const key = box.dataset.photo;
-  fill(box, PHOTOS[key], NAMES[key], '이준하와 김진아의 웨딩 사진');
+  fill(box, PHOTOS[key], NAMES[key], key === 'main' ? "We're getting married! 이준하 · 김진아, 2027년 3월 20일" : '이준하와 김진아의 웨딩 사진');
 });
 const shots = PHOTOS.gallery.filter((p) => p.file);
 PHOTOS.gallery.forEach((p, i) => {

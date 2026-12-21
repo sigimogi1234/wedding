@@ -30,6 +30,7 @@ h2 { margin-bottom: 32px; color: var(--red); font: 500 21px/1.4 var(--title); }
 .r34 { aspect-ratio: 3 / 4; }
 .r45 { aspect-ratio: 4 / 5; }
 .r43 { aspect-ratio: 4 / 3; }
+.hero { aspect-ratio: 941 / 1672; }
 .empty { display: grid; place-items: center; background: #f1f1f1; color: var(--soft); font-size: 15px; font-weight: 500; line-height: 1.5; text-align: center; }
 .empty small { display: block; font-size: 13px; font-weight: 400; }
 
