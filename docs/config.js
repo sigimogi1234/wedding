@@ -1,13 +1,14 @@
 // 사진과 계좌는 이 파일만 고치면 된다.
 // 사진은 photos/ 폴더에 넣고 파일 이름을 적는다. 빈 칸('')은 자리 표시로 보인다.
 const PHOTOS = {
-  main: '',    // 표지, 세로 4:5
-  middle: '',  // 인사말 아래, 가로 4:3
-  // 갤러리 5장. shape: 'tall' 세로 3:4(두 장씩 나란히), 'wide' 가로 4:3(한 줄에 한 장)
+  main: 'cover.jpg',     // 표지, 세로 4:5
+  middle: 'middle.jpg',  // 인사말 아래, 가로 4:3
+  // 갤러리 5장. shape: 'tall' 세로 3:4(두 장씩 나란히), 'wide' 가로 4:3(한 줄에 한 장), 'solo' 세로 4:5(한 줄에 한 장)
   gallery: [
-    { file: '', shape: 'tall' }, { file: '', shape: 'tall' },
-    { file: '', shape: 'wide' },
-    { file: '', shape: 'tall' }, { file: '', shape: 'tall' },
+    { file: 'g1.jpg', shape: 'tall' }, { file: 'g2.jpg', shape: 'tall' },
+    { file: 'g3.jpg', shape: 'wide' },
+    { file: 'g4.jpg', shape: 'solo' },
+    { file: 'g5.jpg', shape: 'wide' },
   ],
 };
 

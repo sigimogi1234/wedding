@@ -37,7 +37,7 @@ document.querySelectorAll('[data-photo]').forEach((box) => {
 });
 const shots = PHOTOS.gallery.filter((p) => p.file);
 PHOTOS.gallery.forEach((p, i) => {
-  const box = make(p.file ? 'button' : 'div', { className: `photo ${p.shape === 'wide' ? 'r43' : 'r34'}` });
+  const box = make(p.file ? 'button' : 'div', { className: `photo ${{ wide: 'r43', solo: 'r45 solo' }[p.shape] || 'r34'}` });
   fill(box, p.file, `사진 ${i + 1}`, `웨딩 사진 ${i + 1}`);
   if (p.file) { box.type = 'button'; box.addEventListener('click', () => openViewer(shots.indexOf(p))); }
   $('#grid').append(box);

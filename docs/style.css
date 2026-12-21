@@ -63,7 +63,7 @@ cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; }
 
 .gallery { padding-inline: 16px; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.grid .r43 { grid-column: 1 / -1; }
+.grid .r43, .grid .solo { grid-column: 1 / -1; }
 
 .map { margin: 32px 0 0; }
 .maps { margin-top: 20px; }
