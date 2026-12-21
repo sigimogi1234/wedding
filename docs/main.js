@@ -28,7 +28,7 @@ function fill(box, file, name, alt) {
   if (file) box.append(make('img', { src: `photos/${file}`, alt }));
   else {
     box.classList.add('empty');
-    box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : '세로 3:4' })));
+    box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : box.classList.contains('r45') ? '세로 4:5' : '세로 3:4' })));
   }
 }
 document.querySelectorAll('[data-photo]').forEach((box) => {
@@ -89,7 +89,7 @@ const DAY = [2027, 2, 20];
   }
   const now = new Date();
   const left = Math.round((new Date(...DAY) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  $('#dday').textContent = left > 0 ? `결혼식까지 ${left}일` : left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다';
+  $('#dday').replaceChildren(...(left > 0 ? ['준하와 진아의 결혼식이 ', make('b', { textContent: `${left}일` }), ' 남았습니다'] : [left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다']));
 }
 
 /* 계좌 */
