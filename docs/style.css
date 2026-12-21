@@ -57,7 +57,7 @@ cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; }
 .cal th { font-size: 14px; font-weight: 500; }
 .cal th, .cal td { height: 42px; padding: 0; text-align: center; }
 .cal tr > :first-child { color: var(--red); }
-.cal tr > .on { color: #fff; font-weight: 600; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M9 0c3 0 6 1.600 7.700 3.100 1 .9 1.400 1.400 1.800 1.400s.8-.5 1.700-1.400C22.200 1.200 24.900 0 27.500 0c5.900 0 10.300 6.700 8.400 13.700-1.300 4.700-6.800 8.900-11.600 12.600C21.100 28.800 19.500 30 18.300 30s-2.800-1.200-6-3.700C7.500 22.600 2 18.400.7 13.700-1.200 6.700 3.200 0 9 0z' fill='%23cd4848'/%3E%3C/svg%3E") center 60% / min(42px, 100%) no-repeat; }
+.cal tr > .on { color: #fff; font-weight: 600; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1 40 32'%3E%3Cpath d='M9 0c3 0 6 1.600 7.700 3.100 1 .9 1.400 1.400 1.800 1.400s.8-.5 1.700-1.400C22.200 1.200 24.900 0 27.500 0c5.900 0 10.300 6.700 8.400 13.700-1.300 4.700-6.800 8.900-11.600 12.600C21.100 28.800 19.500 30 18.300 30s-2.800-1.200-6-3.700C7.500 22.600 2 18.400.7 13.700-1.200 6.700 3.200 0 9 0z' fill='%23cd4848'/%3E%3C/svg%3E") center 58% / min(47px, 100%) no-repeat; }
 .dday { margin-top: 24px; padding: 18px 12px; border-radius: 10px; background: #fcf1f1; }
 .save { margin-top: 14px; min-height: 44px; padding: 2px 20px 0; border: 1px solid #cfcfcf; border-radius: 6px; font-size: 15px; font-weight: 500; }
 .dday b { color: var(--red); font-weight: 600; }
