@@ -1,0 +1,136 @@
+const $ = (s) => document.querySelector(s);
+const make = (tag, props = {}, ...kids) => {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...kids);
+  return el;
+};
+
+let toastTimer;
+function toast(text) {
+  const el = $('#toast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch (e) { window.prompt('아래 내용을 복사해 주세요', text); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (b) copy(b.dataset.copy, b.dataset.done);
+});
+
+/* 사진 */
+const NAMES = { main: '표지 사진', middle: '중간 사진', last: '마지막 사진' };
+function fill(box, file, name, alt) {
+  if (file) box.append(make('img', { src: `photos/${file}`, alt }));
+  else {
+    box.classList.add('empty');
+    box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : '세로 3:4' })));
+  }
+}
+document.querySelectorAll('[data-photo]').forEach((box) => {
+  const key = box.dataset.photo;
+  fill(box, PHOTOS[key], NAMES[key], '이준하와 김진아의 웨딩 사진');
+});
+const shots = PHOTOS.gallery.filter((p) => p.file);
+PHOTOS.gallery.forEach((p, i) => {
+  const box = make(p.file ? 'button' : 'div', { className: `photo ${p.shape === 'wide' ? 'r43' : 'r34'}` });
+  fill(box, p.file, `사진 ${i + 1}`, `웨딩 사진 ${i + 1}`);
+  if (p.file) { box.type = 'button'; box.addEventListener('click', () => openViewer(shots.indexOf(p))); }
+  $('#grid').append(box);
+});
+
+/* 크게 보기: 옆으로 밀어 넘긴다 */
+const viewer = $('#viewer'), strip = $('#strip');
+shots.forEach((p) => strip.append(make('div', {}, make('img', { src: `photos/${p.file}`, alt: '웨딩 사진', loading: 'lazy' }))));
+const at = () => Math.round(strip.scrollLeft / strip.clientWidth);
+const go = (i, behavior = 'smooth') => strip.scrollTo({ left: i * strip.clientWidth, behavior });
+const count = () => {
+  const i = at();
+  $('#count').textContent = `${i + 1} / ${shots.length}`;
+  viewer.querySelector('.prev').disabled = i === 0;
+  viewer.querySelector('.next').disabled = i === shots.length - 1;
+};
+function openViewer(i) { viewer.showModal(); go(i, 'instant'); count(); }
+strip.addEventListener('scroll', count, { passive: true });
+viewer.querySelector('.prev').addEventListener('click', () => go(at() - 1));
+viewer.querySelector('.next').addEventListener('click', () => go(at() + 1));
+viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); go(at() + step); }
+});
+
+/* 연락처: 수집 봇이 소스에서 바로 읽지 못하게 가려 둔 번호를 푼다 */
+document.querySelectorAll('[data-phone]').forEach((el) => {
+  const n = [...atob(el.dataset.phone)].reverse().join('');
+  [['tel', '전화'], ['sms', '문자']].forEach(([kind, text]) => {
+    const a = make('a', { href: `${kind}:${n}`, textContent: text });
+    a.setAttribute('aria-label', `${el.dataset.who}에게 ${text}`);
+    el.append(a);
+  });
+});
+
+/* 달력과 남은 날 */
+const DAY = [2027, 2, 20];
+{
+  const first = new Date(DAY[0], DAY[1], 1).getDay();
+  const last = new Date(DAY[0], DAY[1] + 1, 0).getDate();
+  let row;
+  for (let i = 0; i < Math.ceil((first + last) / 7) * 7; i++) {
+    if (i % 7 === 0) $('#cal').append(row = make('tr'));
+    const d = i - first + 1;
+    const td = make('td', { textContent: d > 0 && d <= last ? d : '' });
+    if (d === DAY[2]) { td.className = 'on'; td.setAttribute('aria-label', '20일, 결혼식'); }
+    row.append(td);
+  }
+  const now = new Date();
+  const left = Math.round((new Date(...DAY) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  $('#dday').textContent = left > 0 ? `결혼식까지 ${left}일` : left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다';
+}
+
+/* 계좌 */
+ACCOUNTS.forEach(({ side, people }) => {
+  const ul = make('ul');
+  people.forEach((p) => {
+    const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
+    if (p.number) {
+      const b = make('button', { type: 'button', textContent: '복사' });
+      b.dataset.copy = `${p.bank} ${p.number}`;
+      b.dataset.done = '계좌번호를 복사했습니다';
+      b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
+      li.append(b);
+    }
+    ul.append(li);
+  });
+  $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
+});
+
+/* 방명록: 서버를 연결하기 전까지 이 기기에만 저장한다 */
+const KEY = 'wedding-classic-book';
+let notes = [];
+try { notes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { notes = []; }
+const drawNotes = () => $('#book-list').replaceChildren(...notes.map((n) => make('li', {}, make('p', { textContent: n.text }), make('b', { textContent: n.name }))));
+drawNotes();
+$('#book-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const name = f.get('name').trim(), text = f.get('text').trim();
+  if (!name || !text) { toast('이름과 메시지를 적어 주세요'); return; }
+  notes.unshift({ name, text });
+  try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (err) { /* 저장이 막히면 이번 화면에만 보인다 */ }
+  drawNotes();
+  e.target.reset();
+  toast('축하 글을 남겼습니다');
+});
+
+/* 공유 */
+$('#share').addEventListener('click', async () => {
+  const url = location.href.split('#')[0];
+  if (!navigator.share) { copy(url, '청첩장 주소를 복사했습니다'); return; }
+  try { await navigator.share({ title: document.title, url }); }
+  catch (e) { if (e.name !== 'AbortError') copy(url, '청첩장 주소를 복사했습니다'); }
+});
