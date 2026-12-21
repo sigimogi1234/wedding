@@ -109,14 +109,16 @@ form button { min-height: 50px; border-color: var(--accent); background: var(--a
 .book li p { white-space: pre-line; }
 .book li b { font-size: 14px; font-weight: 500; color: var(--soft); }
 
-/* 마지막 영역: 꽃다발 사진을 배경으로 깔고, 어둡게 덮어 글자가 잘 읽히게 한다 */
-footer { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; margin-top: 104px; padding: 88px 28px calc(88px + env(safe-area-inset-bottom)); color: #f6f1e6; text-align: center; }
-footer::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("photos/footer.jpg") 50% 40% / cover no-repeat; filter: sepia(.2) saturate(.86) contrast(.95); }
-footer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(24, 30, 46, .52), rgba(24, 30, 46, .72)), var(--film-grain); }
-footer .end { width: 22px; margin-bottom: 20px; color: #f6f1e6; }
-footer p { font: 400 17px/2 var(--title); text-shadow: 0 1px 12px rgba(10, 14, 26, .5); }
+/* 마지막 영역: 꽃다발 사진은 밝게 그대로 보이고, 글은 종이 카드 위에 얹는다 */
+footer { position: relative; isolation: isolate; overflow: hidden; margin-top: 104px; padding: 130px 22px calc(130px + env(safe-area-inset-bottom)); }
+footer::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("photos/footer.jpg") 42% 88% / auto 142% no-repeat; filter: sepia(.12) saturate(.92) brightness(1.08); }
+footer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--film-grain); mix-blend-mode: multiply; opacity: .4; pointer-events: none; }
+.card { position: relative; display: grid; justify-items: center; padding: 46px 24px 42px; background: rgba(249, 245, 236, .92); border-radius: 3px; box-shadow: 0 8px 28px rgba(60, 40, 24, .2); text-align: center; }
+.card::before { content: ""; position: absolute; inset: 7px; border: 1px solid #d9cdb4; border-radius: 2px; pointer-events: none; }
+footer .end { width: 22px; margin-bottom: 20px; color: var(--accent); }
+footer p { font: 400 17px/2 var(--title); }
 footer .sign { margin-top: 8px; font: 700 18px/2 var(--title); }
-footer #share { margin-top: 32px; padding-inline: 24px; border-color: rgba(246, 241, 230, .75); background: rgba(255, 255, 255, .1); color: #f6f1e6; }
+footer #share { margin-top: 28px; padding-inline: 24px; }
 
 dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1b1a18; color: #f4efe3; }
 .strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
