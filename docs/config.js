@@ -3,18 +3,18 @@
 const PHOTOS = {
   main: '',    // 표지, 세로 4:5
   middle: '',  // 인사말 아래, 가로 4:3
-  last: '',    // 마지막, 세로 3:4
-  // 갤러리. shape: 'tall' 세로 3:4(두 장씩 나란히), 'wide' 가로 4:3(한 줄에 한 장)
+  // 갤러리 5장. shape: 'tall' 세로 3:4(두 장씩 나란히), 'wide' 가로 4:3(한 줄에 한 장)
   gallery: [
-    { file: '', shape: 'tall' }, { file: '', shape: 'tall' },
-    { file: '', shape: 'wide' },
     { file: '', shape: 'tall' }, { file: '', shape: 'tall' },
     { file: '', shape: 'wide' },
     { file: '', shape: 'tall' }, { file: '', shape: 'tall' },
   ],
 };
 
-// bank와 number를 채우면 복사 버튼이 생긴다.
+// 방명록: 서버를 연결하기 전까지는 false로 두어 화면에서 감춘다.
+const GUESTBOOK = false;
+
+// 번호를 채운 사람만 화면에 나온다. 아무도 안 채우면 "마음 전하실 곳"이 통째로 감춰진다.
 const ACCOUNTS = [
   { side: '신랑측', people: [
     { name: '이준하', bank: '', number: '' },

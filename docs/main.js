@@ -23,7 +23,7 @@ document.addEventListener('click', (e) => {
 });
 
 /* 사진 */
-const NAMES = { main: '표지 사진', middle: '중간 사진', last: '마지막 사진' };
+const NAMES = { main: '표지 사진', middle: '중간 사진' };
 function fill(box, file, name, alt) {
   if (file) box.append(make('img', { src: `photos/${file}`, alt }));
   else {
@@ -92,24 +92,26 @@ const DAY = [2027, 2, 20];
   $('#dday').replaceChildren(...(left > 0 ? ['준하와 진아의 결혼식이 ', make('b', { textContent: `${left}일` }), ' 남았습니다'] : [left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다']));
 }
 
-/* 계좌 */
-ACCOUNTS.forEach(({ side, people }) => {
-  const ul = make('ul');
-  people.forEach((p) => {
-    const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
-    if (p.number) {
+/* 계좌: 번호를 채운 사람만 보여 준다 */
+{
+  const sides = ACCOUNTS.map((s) => ({ ...s, people: s.people.filter((p) => p.number) })).filter((s) => s.people.length);
+  if (!sides.length) $('#gift').remove();
+  sides.forEach(({ side, people }) => {
+    const ul = make('ul');
+    people.forEach((p) => {
       const b = make('button', { type: 'button', textContent: '복사' });
       b.dataset.copy = `${p.bank} ${p.number}`;
       b.dataset.done = '계좌번호를 복사했습니다';
       b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
-      li.append(b);
-    }
-    ul.append(li);
+      ul.append(make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: `${p.bank} ${p.number}` })), b));
+    });
+    $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
   });
-  $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
-});
+}
 
-/* 방명록: 서버를 연결하기 전까지 이 기기에만 저장한다 */
+/* 방명록: 서버를 연결하기 전까지 이 기기에만 저장한다. config.js의 GUESTBOOK이 false면 통째로 감춘다 */
+if (!GUESTBOOK) $('#book').remove();
+else {
 const KEY = 'wedding-classic-book';
 let notes = [];
 try { notes = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { notes = []; }
@@ -127,6 +129,8 @@ $('#book-form').addEventListener('submit', (e) => {
   toast('축하 글을 남겼습니다');
 });
 
+}
+
 /* 공유 */
 $('#share').addEventListener('click', async () => {
   const url = location.href.split('#')[0];
@@ -134,3 +138,21 @@ $('#share').addEventListener('click', async () => {
   try { await navigator.share({ title: document.title, url }); }
   catch (e) { if (e.name !== 'AbortError') copy(url, '청첩장 주소를 복사했습니다'); }
 });
+
+/* 캘린더에 저장: 예식 시작 15:30(한국 시간)부터 한 시간으로 잡는다 */
+$('#ics').addEventListener('click', () => {
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//wedding//KO', 'BEGIN:VEVENT', 'UID:wedding-20270320@sigimogi1234.github.io', 'DTSTAMP:20261221T000000Z',
+    'DTSTART:20270320T063000Z', 'DTEND:20270320T073000Z', 'SUMMARY:이준하 ♥ 김진아 결혼식', 'LOCATION:명동 라루체 5층 그레이스홀 (서울특별시 중구 퇴계로18길 46)', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = make('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), download: 'wedding.ics' });
+  document.body.append(a); a.click(); a.remove();
+});
+
+/* 스크롤하면 부드럽게 나타난다 */
+{
+  const items = document.querySelectorAll('section > *, footer > *, .photo:not(.empty), .cover > *');
+  items.forEach((el) => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else items.forEach((el) => el.classList.add('in'));
+}

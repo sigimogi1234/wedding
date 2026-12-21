@@ -20,18 +20,21 @@
 <link rel="preload" href="fonts/GmarketSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <main>
 
   <header class="cover">
     <div class="photo r45" data-photo="main"></div>
+    <span class="eyebrow">WEDDING INVITATION</span>
     <h1>이준하 <svg viewBox="0 0 36 30" role="img" aria-label="그리고"><use href="#heart"/></svg> 김진아</h1>
     <p>2027년 3월 20일 토요일 오후 3시 30분<br>명동 라루체 5층 그레이스홀</p>
   </header>
 
   <section class="invite">
+    <span class="eyebrow">INVITATION</span>
     <h2>초대합니다</h2>
     <p class="greet">서로 다른 길을 걷던 두 사람이<br>이제 같은 길을 함께 걸으려 합니다.<br>귀한 걸음으로 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
     <blockquote>
@@ -53,6 +56,7 @@
   <div class="photo r43" data-photo="middle"></div>
 
   <section class="when">
+    <span class="eyebrow">WEDDING DAY</span>
     <h2>예식 일시</h2>
     <p class="lead">2027년 3월 20일 토요일<br>오후 3시 30분</p>
     <table class="cal">
@@ -61,14 +65,17 @@
       <tbody id="cal"></tbody>
     </table>
     <p class="dday" id="dday"></p>
+    <button type="button" class="save" id="ics">캘린더에 저장</button>
   </section>
 
   <section class="gallery">
+    <span class="eyebrow">GALLERY</span>
     <h2>갤러리</h2>
     <div class="grid" id="grid"></div>
   </section>
 
   <section class="where">
+    <span class="eyebrow">LOCATION</span>
     <h2>오시는 길</h2>
     <p class="lead">명동 라루체 5층 그레이스홀</p>
     <p>서울특별시 중구 퇴계로18길 46</p>
@@ -80,7 +87,6 @@
     <div class="maps">
       <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C18%EA%B8%B8%2046" target="_blank" rel="noopener">네이버지도</a>
       <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C18%EA%B8%B8%2046" target="_blank" rel="noopener">카카오맵</a>
-      <a href="tmap://search?name=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C18%EA%B8%B8%2046">티맵</a>
     </div>
     <dl>
       <dt>지하철</dt>
@@ -105,12 +111,14 @@
     <p class="notice">※ 예식장 운영 방침에 따라<br>화환 반입이 불가합니다.</p>
   </section>
 
-  <section class="gift">
+  <section class="gift" id="gift">
+    <span class="eyebrow">WITH LOVE</span>
     <h2>마음 전하실 곳</h2>
     <div id="accounts"></div>
   </section>
 
-  <section class="book">
+  <section class="book" id="book">
+    <span class="eyebrow">GUESTBOOK</span>
     <h2>방명록</h2>
     <form id="book-form">
       <label>이름<input name="name" maxlength="20" required autocomplete="name"></label>
@@ -122,7 +130,7 @@
   </section>
 
   <footer>
-    <div class="photo r34" data-photo="last"></div>
+    <svg class="end" viewBox="0 0 36 30" aria-hidden="true"><use href="#heart"/></svg>
     <p>함께해 주시는 마음,<br>오래도록 간직하겠습니다.</p>
     <p class="sign">이준하 · 김진아</p>
     <button type="button" id="share">청첩장 공유하기</button>
@@ -140,7 +148,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="heart" d="M9 0c3 0 6 1.600 7.700 3.100 1 .9 1.400 1.400 1.800 1.400s.8-.5 1.700-1.400C22.200 1.200 24.900 0 27.500 0c5.900 0 10.300 6.700 8.400 13.700-1.300 4.700-6.800 8.900-11.600 12.600C21.100 28.800 19.500 30 18.300 30s-2.800-1.200-6-3.700C7.500 22.600 2 18.400.7 13.700-1.200 6.700 3.200 0 9 0z" fill="currentColor"/></svg>
 
-<script src="config.js"></script>
-<script src="main.js"></script>
+<script src="config.js?v=3"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
