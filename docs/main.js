@@ -25,7 +25,7 @@ document.addEventListener('click', (e) => {
 /* 사진 */
 const NAMES = { main: '표지 사진', middle: '중간 사진' };
 function fill(box, file, name, alt) {
-  if (file) box.append(make('img', { src: `photos/${file}`, alt }));
+  if (file) box.append(make('img', { src: `${ROOT}photos/${file}`, alt }));
   else {
     box.classList.add('empty');
     box.append(make('span', {}, name, make('small', { textContent: box.classList.contains('r43') ? '가로 4:3' : box.classList.contains('r45') ? '세로 4:5' : box.classList.contains('hero') ? '세로 9:16' : '세로 3:4' })));
@@ -45,7 +45,7 @@ PHOTOS.gallery.forEach((p, i) => {
 
 /* 크게 보기: 옆으로 밀어 넘긴다 */
 const viewer = $('#viewer'), strip = $('#strip');
-shots.forEach((p) => strip.append(make('div', {}, make('img', { src: `photos/${p.file}`, alt: '웨딩 사진', loading: 'lazy' }))));
+shots.forEach((p) => strip.append(make('div', {}, make('img', { src: `${ROOT}photos/${p.file}`, alt: '웨딩 사진', loading: 'lazy' }))));
 const at = () => Math.round(strip.scrollLeft / strip.clientWidth);
 const go = (i, behavior = 'smooth') => strip.scrollTo({ left: i * strip.clientWidth, behavior });
 const count = () => {
@@ -93,21 +93,23 @@ const DAY = [2027, 2, 20];
 }
 
 /* 계좌: 번호를 채우면 복사 버튼이 생기고, 비어 있으면 예정이라고 보여 준다 */
-ACCOUNTS.forEach(({ side, people }) => {
-  const ul = make('ul');
-  people.forEach((p) => {
-    const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
-    if (p.number) {
-      const b = make('button', { type: 'button', textContent: '복사' });
-      b.dataset.copy = `${p.bank} ${p.number}`;
-      b.dataset.done = '계좌번호를 복사했습니다';
-      b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
-      li.append(b);
-    }
-    ul.append(li);
+if (typeof ACCOUNTS !== 'undefined' && $('#accounts')) {
+  ACCOUNTS.forEach(({ side, people }) => {
+    const ul = make('ul');
+    people.forEach((p) => {
+      const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
+      if (p.number) {
+        const b = make('button', { type: 'button', textContent: '복사' });
+        b.dataset.copy = `${p.bank} ${p.number}`;
+        b.dataset.done = '계좌번호를 복사했습니다';
+        b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
+        li.append(b);
+      }
+      ul.append(li);
+    });
+    $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
   });
-  $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
-});
+}
 
 /* 방명록: FIREBASE.projectId가 있으면 Firestore에 저장하고 모두에게 보여 준다. 없으면 이 기기에만 저장한다. GUESTBOOK이 false면 통째로 감춘다 */
 if (!GUESTBOOK) $('#book').remove();
