@@ -1,14 +1,17 @@
+@font-face { font-family: "Gmarket Sans"; font-weight: 700; font-display: swap; src: url("fonts/GmarketSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Gmarket Sans"; font-weight: 500; font-display: swap; src: url("fonts/GmarketSans-Medium.woff2") format("woff2"); }
 /* 흰 바탕에 회색 선, 레드는 하트, 예식일, 제목처럼 눈에 띌 곳에만 쓴다 */
 :root {
   --red: #cd4848;
   --ink: #3d3d3d;
   --soft: #6b6b6b;
   --line: #e6e6e6;
-  --serif: "Gowun Batang", "AppleMyungjo", "Noto Serif KR", serif;
+  --title: "Gmarket Sans", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #f4f4f4; color: var(--ink); font: 400 16px/1.8 "Gothic A1", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+body { margin: 0; background: #f4f4f4; color: var(--ink); font: 400 16px/1.8 var(--body); word-break: keep-all; overflow-wrap: break-word; }
 main { max-width: 430px; margin: 0 auto; background: #fff; overflow: hidden; }
 h1, h2, h3, p, dl, dd, ul, blockquote { margin: 0; padding: 0; }
 ul { list-style: none; }
@@ -18,8 +21,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 section { padding: 96px 28px 0; text-align: center; }
-h2 { margin-bottom: 32px; color: var(--red); font: 700 21px/1.4 var(--serif); }
-.lead { font: 700 18px/1.8 var(--serif); }
+h2 { margin-bottom: 32px; color: var(--red); font: 500 21px/1.4 var(--title); }
+.lead { font: 500 18px/1.8 var(--title); }
 
 /* 사진 자리 */
 .photo { display: block; width: 100%; overflow: hidden; }
@@ -31,16 +34,16 @@ h2 { margin-bottom: 32px; color: var(--red); font: 700 21px/1.4 var(--serif); }
 .empty small { display: block; font-size: 13px; font-weight: 400; }
 
 .cover { text-align: center; }
-.cover h1 { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 40px 0 14px; font: 700 28px/1.4 var(--serif); }
+.cover h1 { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 40px 0 14px; font: 700 28px/1.4 var(--title); }
 .cover h1 svg { width: 18px; color: var(--red); }
 
-.greet, blockquote { font-family: var(--serif); line-height: 2.1; }
+.greet, blockquote { line-height: 2.1; }
 blockquote { margin-top: 44px; color: var(--soft); font-size: 15px; }
 cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; }
 .couple { margin: 56px 0 96px; border-top: 1px solid var(--line); text-align: left; }
 .couple > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .couple p { font-size: 14px; line-height: 1.6; }
-.couple b { display: block; font: 700 18px/1.6 var(--serif); }
+.couple b { display: block; font: 700 18px/1.6 var(--title); }
 .couple .links { flex: none; gap: 6px; margin: 0; }
 
 .links, .maps { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
@@ -97,8 +100,8 @@ form button { min-height: 50px; border-color: var(--red); background: var(--red)
 
 footer { display: grid; justify-items: center; margin-top: 96px; padding-bottom: calc(72px + env(safe-area-inset-bottom)); text-align: center; }
 footer .photo { margin-bottom: 44px; }
-footer p { font: 400 17px/2 var(--serif); }
-footer .sign { margin-top: 8px; font-weight: 700; }
+footer p { font-size: 17px; line-height: 2; }
+footer .sign { margin-top: 8px; font: 700 18px/2 var(--title); }
 #share { margin-top: 32px; padding-inline: 24px; }
 
 dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1c1c1c; color: #fff; }
