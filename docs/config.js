@@ -12,10 +12,10 @@ const PHOTOS = {
 };
 
 // 방명록: 서버를 연결하기 전까지는 false로 두어 화면에서 감춘다.
-const GUESTBOOK = false;
+const GUESTBOOK = true;
 
 // Firebase 웹 앱 설정(콘솔의 프로젝트 설정 > 내 앱). projectId를 채우면 방명록이 서버에 저장된다.
-const FIREBASE = { apiKey: '', authDomain: '', projectId: '', appId: '' };
+const FIREBASE = { apiKey: 'AIzaSyA1jvXcGF6fCcXST0AVar0ezBnIMehXefw', authDomain: 'wedding-gb-z3tln9.firebaseapp.com', projectId: 'wedding-gb-z3tln9', appId: '1:339859352473:web:f384f5e0749290dd5ac108' };
 
 // 번호를 비워 두면 "계좌번호 입력 예정"으로 보인다. 채우면 복사 버튼이 생긴다.
 const ACCOUNTS = [
