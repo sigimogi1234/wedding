@@ -32,8 +32,8 @@ h2 { margin-bottom: 32px; color: var(--accent); font: 700 22px/1.4 var(--title);
 
 /* 사진: 바랜 색, 필름 입자, 가장자리가 어두워지는 비네팅 */
 .photo { position: relative; display: block; width: 100%; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) saturate(.86) contrast(.95) brightness(1.02); }
-.photo:not(.empty)::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(92, 58, 24, .26) 100%), var(--film-grain); opacity: .55; }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.14) saturate(.9) contrast(.97) brightness(1.02); }
+.photo:not(.empty)::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(92, 58, 24, .26) 100%), var(--film-grain); opacity: .45; }
 .r34 { aspect-ratio: 3 / 4; }
 .r45 { aspect-ratio: 4 / 5; }
 .r43 { aspect-ratio: 4 / 3; }
@@ -89,7 +89,7 @@ details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
 .where details { margin-top: 28px; border-top: 1px solid var(--line); }
 details > div { padding-bottom: 20px; font-size: 15px; }
 h3 { margin-top: 12px; font-size: 15px; font-weight: 600; }
-.notice { margin-top: 32px; color: var(--accent); font-weight: 500; }
+.notice { margin-top: 32px; color: #b23a32; font-size: 18px; font-weight: 600; }
 
 .gift details:first-child { border-top: 1px solid var(--line); }
 .gift ul { padding-bottom: 12px; }
