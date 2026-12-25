@@ -92,20 +92,21 @@ const DAY = [2027, 2, 20];
   $('#dday').replaceChildren(...(left > 0 ? ['준하와 진아의 결혼식이 ', make('b', { textContent: `${left}일` }), ' 남았습니다'] : [left === 0 ? '오늘 결혼합니다' : '함께해 주셔서 감사합니다']));
 }
 
-/* 계좌: 번호를 채우면 복사 버튼이 생기고, 비어 있으면 예정이라고 보여 준다 */
+/* 계좌: 번호가 있으면 그 줄 어디를 눌러도 복사된다. 비어 있으면 예정이라고 보여 준다 */
 if (typeof ACCOUNTS !== 'undefined' && $('#accounts')) {
   ACCOUNTS.forEach(({ side, people }) => {
     const ul = make('ul');
     people.forEach((p) => {
-      const li = make('li', {}, make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' })));
+      const info = make('div', {}, make('b', { textContent: p.name }), make('span', { textContent: p.number ? `${p.bank} ${p.number}` : '계좌번호 입력 예정' }));
       if (p.number) {
-        const b = make('button', { type: 'button', textContent: '복사' });
+        const b = make('button', { type: 'button', className: 'acct' }, info, make('i', { textContent: '복사' }));
         b.dataset.copy = `${p.bank} ${p.number}`;
-        b.dataset.done = '계좌번호를 복사했습니다';
-        b.setAttribute('aria-label', `${p.name} 계좌번호 복사`);
-        li.append(b);
+        b.dataset.done = `${p.name} 계좌번호를 복사했습니다`;
+        b.setAttribute('aria-label', `${p.name} ${p.bank} ${p.number} 복사`);
+        ul.append(make('li', {}, b));
+      } else {
+        ul.append(make('li', {}, info));
       }
-      ul.append(li);
     });
     $('#accounts').append(make('details', {}, make('summary', { textContent: `${side} 계좌번호` }), ul));
   });
