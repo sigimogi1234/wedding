@@ -8,8 +8,8 @@ const ACCOUNTS = [
     { name: '이준하', bank: '신한은행', number: '110-445-714540' },
   ] },
   { side: '신부측', people: [
-    { name: '김정규', bank: '', number: '' },
-    { name: '박선주', bank: '', number: '' },
-    { name: '김진아', bank: '', number: '' },
+    { name: '김정규', bank: '우리은행', number: '1002-650-162961' },
+    { name: '박선주', bank: '농협은행', number: '302-0958-3089-31' },
+    { name: '김진아', bank: '기업은행', number: '070-167602-02-015' },
   ] },
 ];
